@@ -102,6 +102,29 @@ async function enter() {
   lastSig = accessSig();
   await data.subscribe(onData).catch((e) => console.warn(e));
   route();
+  openFromShortcut();
+}
+
+// Home-screen shortcuts open the app with ?new=expenses (or tasks)
+function openFromShortcut() {
+  const q = new URLSearchParams(location.search); const mod = q.get("new");
+  if (!mod) return;
+  history.replaceState(null, "", location.pathname + location.hash);
+  if (["expenses", "tasks", "products", "people"].includes(mod) && can.create(mod)) setTimeout(() => drawer.openRecord(mod), 120);
+}
+
+// ---------------------------------------------------------------- install as an app
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; window.__canInstall = true; if (U.route === "workspace") schedule(); });
+window.addEventListener("appinstalled", () => { installEvt = null; window.__canInstall = false; toast("aamaritoaid is installed. Open it from your home screen."); schedule(); });
+async function installApp() {
+  if (!installEvt) { toast("Use your browser menu: Add to Home screen / Install app", true); return; }
+  installEvt.prompt();
+  await installEvt.userChoice.catch(() => {});
+  installEvt = null; window.__canInstall = false; schedule();
+}
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch((e) => console.warn("[aamaritoaid] offline helper not installed:", e.message)));
 }
 
 let lastSig = "";
@@ -309,6 +332,7 @@ document.addEventListener("click", async (ev) => {
     const k = t.dataset.k; const arr = [...(S.ws[k] || [])]; const [gone] = arr.splice(Number(t.dataset.i), 1);
     saveWs({ [k]: arr }, `Removed ${gone}`);
   }
+  else if (a === "installApp") installApp();
   else if (a === "closePalette") closePalette();
   else if (a === "palGo") palGo(Number(t.dataset.i));
 });

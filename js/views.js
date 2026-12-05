@@ -489,7 +489,7 @@ function listEditor(key, label, hint) {
 }
 export function vWorkspace() {
   const ed = can.settings(); const dis = ed ? "" : "disabled";
-  return `<div class="grid g-2">
+  return `${installPanel()}<div class="grid g-2">
     <section class="panel"><header><h2>Group</h2><span class="sub">shared by every company</span></header><div class="body"><form class="form" data-form="wsBasics">
       <div class="fld half"><label for="wsCompany">Group name</label><input class="inp" id="wsCompany" value="${esc(S.ws.company || "")}" ${dis}></div>
       <div class="fld half"><label for="wsCurrency">Currency symbol</label><input class="inp" id="wsCurrency" value="${esc(S.ws.currency || "৳")}" maxlength="4" ${dis}></div>
@@ -510,6 +510,19 @@ export function vWorkspace() {
   </div>`;
 }
 
+function installPanel() {
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (standalone) return `<section class="panel"><header><h2>Phone & desktop app</h2></header><div class="body"><p style="margin:0;color:var(--muted)">You're using the installed app. ✓</p></div></section>`;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  return `<section class="panel install"><header><h2>Install as an app</h2><span class="sub">phone, tablet or computer</span></header><div class="body">
+    <p style="margin:0 0 12px;color:var(--muted)">Put aamaritoaid on your home screen. It opens full screen like a normal app, with shortcuts for a new expense or task. Everything stays in sync with the website.</p>
+    ${window.__canInstall ? `<button class="btn pri" data-act="installApp">${icon("i-down")}Install app</button>` : ""}
+    <div class="install-steps">
+      <div${ios ? "" : ' class="on"'}><b>Android (Chrome)</b><ol><li>Tap the <b>⋮</b> menu at the top right</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b></li><li>Tap <b>Install</b></li></ol></div>
+      <div${ios ? ' class="on"' : ""}><b>iPhone (Safari)</b><ol><li>Tap the <b>Share</b> button (square with an arrow)</li><li>Tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li></ol></div>
+      <div><b>Computer (Chrome or Edge)</b><ol><li>Click the install icon at the right of the address bar</li><li>Click <b>Install</b></li></ol></div>
+    </div></div></section>`;
+}
 function adminLinks() {
   const links = [
     can.settings() && ["companies", "i-building", "Companies", "Categories, budgets and projects"],

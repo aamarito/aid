@@ -249,7 +249,7 @@ function receiptBlock(rec, ro) {
   const name = has ? rec.receipt_path.split("/").pop().replace(/^\d+-/, "") : "";
   return `<div class="fld"><label for="f_receipt">Receipt</label>
     ${has ? `<div class="receipt">${icon("i-clip")}<span class="grow">${esc(name)}</span><button type="button" class="btn sm" data-act="viewReceipt">Open</button>${ro ? "" : `<button type="button" class="btn sm ghost" data-act="dropReceipt" aria-label="Remove receipt">${icon("i-x")}</button>`}</div>` : ""}
-    ${ro ? (has ? "" : `<span style="color:var(--faint)">No receipt attached</span>`) : `<input class="inp" type="file" id="f_receipt" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"><span style="font-size:12px;color:var(--muted)">Photo or PDF, up to 10 MB. ${has ? "Choosing a file replaces the current one." : ""}</span>`}
+    ${ro ? (has ? "" : `<span style="color:var(--faint)">No receipt attached</span>`) : `<input class="inp" type="file" id="f_receipt" accept="image/*,application/pdf"><span style="font-size:12px;color:var(--muted)">Photo or PDF, up to 10 MB. ${has ? "Choosing a file replaces the current one." : ""}</span>`}
     <span class="err" id="f_receipt_err" hidden></span></div>`;
 }
 

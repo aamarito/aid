@@ -6,6 +6,18 @@ It is a static web app (plain HTML, CSS and JavaScript modules, no build step) b
 
 ---
 
+## Use it as a phone app
+
+aamaritoaid installs on any phone or computer straight from the website. No app store is needed.
+
+- **Android (Chrome):** open the site, tap **⋮ → Install app** (or **Add to Home screen**).
+- **iPhone (Safari):** open the site, tap **Share → Add to Home Screen**.
+- **Computer (Chrome or Edge):** click the install icon at the right of the address bar.
+
+It opens full screen with its own icon. Long-press the icon for shortcuts to **New expense**, **New task** and **Products & stock**. Receipts can be photographed straight from the phone camera. Data stays live and in sync with everyone else; the app's screens open even on a weak connection, but saving needs internet.
+
+---
+
 ## Upgrading from version 1
 
 Version 2 adds companies, editable roles and permissions, and admin-managed options. Your existing data is kept: every old expense, task and product is moved under **aamarito**, and old *Viewer* accounts become *Member*.
